@@ -4,6 +4,17 @@ Backend API for a clinic where patients manage their health profile, request doc
 
 Built with Node.js, Express, MySQL, Multer, JWT and Nodemailer.
 
+**Repository:** [https://github.com/Codegt07/Clinic-Management-API](https://github.com/Codegt07/Clinic-Management-API)
+
+**Live URL:** [https://clinic-management-api-cvh7.onrender.com](https://clinic-management-api-cvh7.onrender.com)
+
+## Clone
+
+```
+git clone https://github.com/Codegt07/Clinic-Management-API.git
+cd Clinic-Management-API
+```
+
 ## Features
 
 - Register/login as PATIENT or DOCTOR (doctors give a specialization)
