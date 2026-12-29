@@ -1,28 +1,20 @@
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 
-let transporter = null;
+let resend = null;
 
-if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-  transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: Number(process.env.EMAIL_PORT),
-    secure: Number(process.env.EMAIL_PORT) === 465,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS
-    }
-  });
+if (process.env.RESEND_API_KEY) {
+  resend = new Resend(process.env.RESEND_API_KEY);
 }
 
 async function sendEmail(to, subject, text) {
   try {
-    if (!transporter) {
-      console.log(`Email skipped (no SMTP configured): to=${to} subject=${subject}`);
+    if (!resend) {
+      console.log(`Email skipped (no RESEND_API_KEY configured): to=${to} subject=${subject}`);
       return;
     }
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_FROM,
+    await resend.emails.send({
+      from: process.env.EMAIL_FROM || 'no-reply@clinic.com',
       to,
       subject,
       text
