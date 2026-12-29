@@ -2,3 +2,5 @@ node_modules/
 .env
 uploads/*
 !uploads/.gitkeep
+srv-out.log
+srv-err.log
