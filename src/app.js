@@ -21,6 +21,12 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/notes', noteRoutes);
 
+app.use((req, res) => {
+  res.status(404).json({
+    message: 'Route not found'
+  });
+});
+
 app.use((err, req, res, next) => {
   console.error(err);
 

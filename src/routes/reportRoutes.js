@@ -8,9 +8,11 @@ const router = express.Router();
 function uploadSingle(req, res, next) {
   upload.single('report')(req, res, function (err) {
     if (err) {
-      err.status = 400;
+      return res.status(400).json({
+        message: err.message
+      });
     }
-    next(err);
+    next();
   });
 }
 
