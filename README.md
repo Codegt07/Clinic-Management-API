@@ -75,7 +75,28 @@ Open [docs/swagger.yaml](docs/swagger.yaml) in [https://editor.swagger.io](https
 
 Import [docs/clinic.postman_collection.json](docs/clinic.postman_collection.json) into Postman. Tokens are saved automatically after Register/Login, so you can run requests in order without manually copying anything.
 
-The collection `baseUrl` is set to `http://localhost:3000/api` by default. To test against the live server change it to `https://clinic-management-api-cvh7.onrender.com/api` in the collection variables.
+The collection `baseUrl` is already set to the live server `https://clinic-management-api-cvh7.onrender.com/api` so you can start testing immediately without any setup.
+
+**How to use:**
+1. Open Postman
+2. Click **Import** and select `docs/clinic.postman_collection.json`
+3. Run requests in this order:
+   - Auth → Register Patient
+   - Auth → Register Doctor
+   - Patients → Update My Profile
+   - Doctors → Search Doctors
+   - Appointments → Request Appointment
+   - Appointments → Accept Appointment (Doctor)
+   - Notes → Add Note (Doctor)
+   - Appointments → Complete Appointment (Doctor)
+   - Reports → Upload Report (select a PDF/JPG/PNG file in Body tab)
+   - Reports → List, Download, Delete
+
+Tokens are captured automatically after Register/Login — no need to copy them manually.
+
+**To test locally instead of the live server:**
+1. Change `baseUrl` in collection variables to `http://localhost:3000/api`
+2. Follow the local setup steps above to run the server
 
 ## Project structure
 
