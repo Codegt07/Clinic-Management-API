@@ -1,7 +1,4 @@
-CREATE DATABASE IF NOT EXISTS clinic_db;
-USE clinic_db;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
@@ -11,7 +8,7 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE patient_profiles (
+CREATE TABLE IF NOT EXISTS patient_profiles (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL UNIQUE,
   dob DATE NULL,
@@ -20,7 +17,7 @@ CREATE TABLE patient_profiles (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE appointments (
+CREATE TABLE IF NOT EXISTS appointments (
   id INT AUTO_INCREMENT PRIMARY KEY,
   patient_id INT NOT NULL,
   doctor_id INT NOT NULL,
@@ -32,7 +29,7 @@ CREATE TABLE appointments (
   FOREIGN KEY (doctor_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE reports (
+CREATE TABLE IF NOT EXISTS reports (
   id INT AUTO_INCREMENT PRIMARY KEY,
   patient_id INT NOT NULL,
   title VARCHAR(150) NOT NULL,
@@ -44,7 +41,7 @@ CREATE TABLE reports (
   FOREIGN KEY (patient_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE doctor_notes (
+CREATE TABLE IF NOT EXISTS doctor_notes (
   id INT AUTO_INCREMENT PRIMARY KEY,
   appointment_id INT NOT NULL UNIQUE,
   doctor_id INT NOT NULL,
