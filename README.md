@@ -64,6 +64,8 @@ Open [docs/swagger.yaml](docs/swagger.yaml) in [https://editor.swagger.io](https
 
 Import [docs/clinic.postman_collection.json](docs/clinic.postman_collection.json) into Postman. Tokens are saved automatically after Register/Login, so you can run requests in order without manually copying anything.
 
+The collection `baseUrl` is set to `http://localhost:3000/api` by default. To test against the live server change it to `https://clinic-management-api-cvh7.onrender.com/api` in the collection variables.
+
 ## Project structure
 
 ```
